@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dracula">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Atividade de Estudo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar bg-base-200 shadow-sm mb-4">
+        <a class="btn btn-ghost text-xl" href="/tasks">Mapa de Estudos</a>
+    </div>
+
+    <div class="max-w-xl mx-auto p-6 bg-base-300 rounded-xl shadow">
+
+        <h1 class="text-2xl font-bold mb-6 text-center">
+            Criar nova atividade de estudo 📘
+        </h1>
+
+        <form method="POST" action="/tasks">
+
+            <!-- Matéria -->
+            <div class="form-control mb-4">
+                <label class="label">
+                    <span class="label-text">Matéria</span>
+                </label>
+                <input 
+                    type="text" 
+                    name="title"
+                    placeholder="Ex: Matemática, História, Biologia..."
+                    class="input input-bordered"
+                    required />
+            </div>
+
+            <!-- Conteúdo -->
+            <div class="form-control mb-4">
+                <label class="label">
+                    <span class="label-text">Conteúdo de estudo</span>
+                </label>
+                <textarea 
+                    name="description"
+                    class="textarea textarea-bordered"
+                    placeholder="Ex: Revolução Francesa, Funções do 1º grau..."
+                    required></textarea>
+            </div>
+
+            <!-- Tempo estimado -->
+            <div class="form-control mb-4">
+                <label class="label">
+                    <span class="label-text">Tempo estimado (minutos)</span>
+                </label>
+                <input 
+                    type="number"
+                    name="score"
+                    min="1"
+                    placeholder="Ex: 30"
+                    class="input input-bordered"
+                    required />
+            </div>
+
+            <!-- Status inicial -->
+            <input type="hidden" name="status" value="0" />
+
+            <!-- Botões -->
+            <div class="flex justify-between mt-6">
+                <a href="/tasks" class="btn btn-neutral">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Salvar atividade</button>
+            </div>
+        </form>
+
+    </div>
+
+</body>
+</html>
